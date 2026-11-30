@@ -12,26 +12,50 @@ models:
   # OpenAI Models
   # ============================================
 
-  gpt-6-astra:
-    litellm_model: openai/gpt-6-astra
+  gpt-6.2-astra:
+    litellm_model: openai/gpt-6.2-astra
     provider_web_search: true
     aliases:
       - astra
+      - gpt-6.2
       - gpt-6
     constraints:
       temperature: 1.0
-    notes: "Latest OpenAI flagship (Sept 3 2026), most capable model for end-to-end agentic work, computer use, coding and cybersecurity. 1.05M context, 128K output ($10/$50 per 1M)"
+    notes: "Latest OpenAI flagship (Nov 17 2026), demanding reasoning and coding tasks, 1.05M context, 128K output ($8/$40 per 1M)"
+
+  gpt-6-astra:
+    litellm_model: openai/gpt-6-astra
+    provider_web_search: true
+    constraints:
+      temperature: 1.0
+    notes: "Previous OpenAI flagship (Sept 3 2026, legacy — see gpt-6.2-astra), 1.05M context, 128K output ($10/$50 per 1M)"
+
+  gpt-6.2-sol:
+    litellm_model: openai/gpt-6.2-sol
+    provider_web_search: true
+    aliases:
+      - sol
+      - gpt
+    constraints:
+      temperature: 1.0
+    notes: "Latest Sol (Nov 17 2026), everyday coding and agent workflows at balanced cost, 1.05M context, 128K output ($2/$10 per 1M)"
 
   gpt-6.1-sol:
     litellm_model: openai/gpt-6.1-sol
     provider_web_search: true
-    aliases:
-      - sol
-      - gpt-6.1
-      - gpt
     constraints:
       temperature: 1.0
-    notes: "Latest Sol (Sept 29 2026), near-Astra performance for complex coding at lower cost, 1.05M context, 128K output ($2/$10 per 1M)"
+    notes: "Previous Sol (Sept 29 2026, legacy — see gpt-6.2-sol), near-Astra performance for complex coding at lower cost, 1.05M context, 128K output ($2/$10 per 1M)"
+
+  gpt-6.1-terra:
+    litellm_model: openai/gpt-6.1-terra
+    provider_web_search: true
+    aliases:
+      - terra
+      - gpt-6.1
+    constraints:
+      temperature: 1.0
+    notes: "Mid-tier GPT-6.1 model (Nov 2026), balanced between Sol and Luna, 1.05M context, 128K output ($1/$5 per 1M)"
 
   gpt-6-sol:
     litellm_model: openai/gpt-6-sol
@@ -103,11 +127,9 @@ models:
   gpt-5.6-terra:
     litellm_model: openai/gpt-5.6-terra
     provider_web_search: true
-    aliases:
-      - terra
     constraints:
       temperature: 1.0
-    notes: "Balanced mid-tier GPT-5.6 model, 1.05M context, 128K output ($2/$12 per 1M). Official replacement for gpt-5-mini and gpt-5.4."
+    notes: "Balanced mid-tier GPT-5.6 model (legacy — see gpt-6.1-terra), 1.05M context, 128K output ($2/$12 per 1M)"
 
   gpt-5.6-luna:
     litellm_model: openai/gpt-5.6-luna
@@ -178,26 +200,49 @@ models:
   # Anthropic Models
   # ============================================
 
-  claude-haiku-4.5:
-    litellm_model: anthropic/claude-haiku-4-5-20251001
+  claude-haiku-5-5:
+    litellm_model: anthropic/claude-haiku-5-5
     aliases:
       - haiku
-    notes: "Fast claude model, 200K context, 64K output ($1/$5 per 1M; retirement not sooner than Oct 15 2026)"
+      - haiku-5.5
+    constraints:
+      no_temperature: true  # non-default sampling params return 400, adaptive thinking
+    notes: "Fastest Claude model (Oct 7 2026) for high-volume, latency-sensitive tasks, 1M context, 128K output ($0.10/$0.50 per 1M)"
+
+  claude-haiku-4.5:
+    litellm_model: anthropic/claude-haiku-4-5-20251001
+    notes: "Previous Haiku model (legacy — see claude-haiku-5-5), 200K context, 64K output ($1/$5 per 1M)"
+
+  claude-fable-5-2:
+    litellm_model: anthropic/claude-fable-5-2
+    aliases:
+      - fable
+      - fable-5.2
+    constraints:
+      no_temperature: true  # sampling params not supported, adaptive thinking always on
+    notes: "Latest Fable (Nov 9 2026), demanding reasoning and long-horizon agentic work, 1M context, 128K output ($8/$40 per 1M, 2.5% cache reads)"
 
   claude-fable-5-1:
     litellm_model: anthropic/claude-fable-5-1
     aliases:
-      - fable
       - fable-5.1
     constraints:
       no_temperature: true  # sampling params (temperature/top_p) not supported, adaptive thinking always on
-    notes: "Anthropic's most capable model (Sept 1 2026), for demanding reasoning and long-horizon agentic work, 1M context, 128K output ($10/$50 per 1M, 75% cheaper cache reads)"
+    notes: "Previous Fable (Sept 1 2026, legacy — see claude-fable-5-2), for demanding reasoning and long-horizon agentic work, 1M context, 128K output ($10/$50 per 1M)"
+
+  claude-mythos-5-2:
+    litellm_model: anthropic/claude-mythos-5-2
+    aliases:
+      - mythos
+    constraints:
+      no_temperature: true  # adaptive thinking always on
+    notes: "Research-grade model (Nov 9 2026, limited availability — verified orgs only), 1M context, 128K output ($8/$40 per 1M)"
 
   claude-fable-5:
     litellm_model: anthropic/claude-fable-5
     constraints:
       no_temperature: true  # sampling params (temperature/top_p) not supported, uses adaptive thinking
-    notes: "Previous Mythos-class model (June 2026, legacy — see claude-fable-5-1), 1M context, 128K output"
+    notes: "Previous Mythos-class model (June 2026, legacy — see claude-fable-5-2), 1M context, 128K output"
 
   claude-opus-5-5:
     litellm_model: anthropic/claude-opus-5-5
@@ -239,7 +284,7 @@ models:
 
   claude-sonnet-4.5:
     litellm_model: anthropic/claude-sonnet-4-5-20250929
-    notes: "Previous Sonnet model (deprecated Sept 30 2026, retires Nov 30 2026 — migrate to claude-sonnet-5-5)"
+    notes: "Previous Sonnet model (deprecated Sept 30 2026, retired Nov 30 2026 — migrate to claude-sonnet-5-5)"
 
   claude-opus-4.8:
     litellm_model: anthropic/claude-opus-4-8
@@ -259,7 +304,7 @@ models:
 
   claude-opus-4.5:
     litellm_model: anthropic/claude-opus-4-5-20251101
-    notes: "Previous flagship Anthropic model (legacy; retirement not sooner than Nov 24 2026)"
+    notes: "Previous flagship Anthropic model (deprecated Nov 23 2026, retires Jan 22 2027 — migrate to claude-opus-5-5)"
 
   # ============================================
   # Google Models
@@ -270,7 +315,7 @@ models:
     provider_web_search: true  # LiteLLM handles web search automatically
     aliases:
       - gemini-2.5
-    notes: "High-quality Google model with grounding (legacy; since Sept 18 2026 access limited to prior active users — migrate to gemini-3.8-flash)"
+    notes: "High-quality Google model with grounding (legacy; since Sept 18 2026 access limited to prior active users; requests auto-route to gemini-3.8-flash from Dec 1 2026 — migrate to gemini-3.8-flash)"
 
   gemini-3.8-flash:
     litellm_model: gemini/gemini-3.8-flash
